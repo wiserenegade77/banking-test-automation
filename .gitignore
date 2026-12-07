@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project specific
+*.db
+*.sqlite3
+allure-results/
+allure-report/
+reports/
+screenshots/
