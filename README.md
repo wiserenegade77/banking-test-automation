@@ -1,2 +1,2 @@
 # banking-test-automation
-Python REST API automation testing using Pytest
+python, pytest, api-testing, test-automation, selenium, fastapi, qa
