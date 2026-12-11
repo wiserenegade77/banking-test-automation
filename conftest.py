@@ -1,8 +1,8 @@
 import pytest
 import requests
 
-from clients.api_client import APIClient
 from config import BASE_URL
+from framework.clients.api_client import APIClient
 
 
 @pytest.fixture(scope="session")
