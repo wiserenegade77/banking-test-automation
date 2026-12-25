@@ -8,7 +8,9 @@ logger = logging.getLogger(__name__)
 @pytest.mark.parametrize(("user_id", "status"), [(1, 200), (2, 200), (10, 200), (9999, 404)])
 def test_get_user(api_client, user_id, status):
 
+    # act
     api_response = api_client.request("GET", f"/users/{user_id}")
+    # assert
     assert api_response.status_code == status
     if api_response.status_code == 200:
         header = api_response.headers
@@ -25,26 +27,31 @@ def test_get_user(api_client, user_id, status):
 
 
 def test_create_post(api_client):
+    # arrange
     payload = {"title": "API Automation", "body": "Learning Python Requests", "userId": 1}
-
-    api_post_response = api_client.request("POST", "/posts", data=payload)
+    # act
+    api_post_response = api_client.request("POST", "/posts", json=payload)
     logger.info("Response POST: %s", api_post_response)
     logger.info("Response json POST: %s", api_post_response.json())
 
+    # assert
+    assert api_post_response.status_code == 201
+
 
 def test_update_post(api_client):
+    # arrange
     payload = {
         "id": 1,
         "title": "Updated API Automation",
         "body": "Learning PUT requests",
-        "userId": "1",
+        "userId": 1,
     }
-    response_get = api_client.request("GET", "/posts/1")
-    logger.info("Response json GET: %s", response_get.json())
 
-    response = api_client.request("PUT", "/posts/1", data=payload)
+    # act
+    response = api_client.request("PUT", "/posts/1", json=payload)
     logger.info("Response json PUT: %s", response.json())
 
+    # assert
     assert response.status_code == 200
 
     data = response.json()
@@ -55,6 +62,7 @@ def test_update_post(api_client):
 
 
 def test_patch_data(api_client):
+    # arrange
     payload = {
         "username": "Wiserenegade",
         "company": {
@@ -64,18 +72,28 @@ def test_patch_data(api_client):
         },
     }
 
+    # act
     api_response = api_client.request("GET", "/users/1")
     logger.info("Response json GET: %s", api_response.json())
 
-    api_patch_response = api_client.request("PATCH", "/users/1", data=payload)
+    api_patch_response = api_client.request("PATCH", "/users/1", json=payload)
     logger.info("Response json PUT: %s", api_patch_response.json())
+
+    api_response = api_client.request("GET", "/users/1")
+    logger.info("Response json GET: %s", api_response.json())
+
+    # assert
+    assert api_response.status_code == 200
 
 
 def test_delete_data(api_client):
+    # act
     api_response = api_client.request("GET", "/users/1")
     logger.info("Response json GET: %s", api_response.json())
 
     delete_response = api_client.request("DELETE", "/users/1")
+
+    # assert
     assert delete_response.status_code == 200
 
     logger.info("Delete Status Code: %s", delete_response.status_code)
