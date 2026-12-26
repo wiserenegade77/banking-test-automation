@@ -39,8 +39,8 @@ def test_create_post(api_client):
     api_json = api_post_response.json()
     assert api_json["id"] > 0
 
-    for i in payload:
-        assert i in api_json
+    for field, value in payload.items():
+        assert api_json[field] == value, field
 
 
 def test_update_post(api_client):
