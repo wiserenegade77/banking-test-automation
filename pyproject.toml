@@ -34,3 +34,6 @@ markers = [
 ]
 xfail_strict = true
 log_level = "INFO"
+
+[tool.ruff.lint.per-file-ignores]
+"tools/*" = ["T20", "N815"]
