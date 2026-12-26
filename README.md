@@ -20,5 +20,5 @@ you should see `8 passed`.
 
 'tools/broken_server.py' answers every request with an error, so every test must fail against it.
 
-    python tools/broken-server.py       # First Terminal
+    python tools/broken_server.py       # First Terminal
     BASE_URL=http://127.0.0.1:8765 pytest   # Second Terminal
