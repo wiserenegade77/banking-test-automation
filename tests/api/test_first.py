@@ -36,6 +36,11 @@ def test_create_post(api_client):
 
     # assert
     assert api_post_response.status_code == 201
+    api_json = api_post_response.json()
+    assert api_json["id"] > 0
+
+    for i in payload:
+        assert i in api_json
 
 
 def test_update_post(api_client):
@@ -73,17 +78,20 @@ def test_patch_data(api_client):
     }
 
     # act
-    api_response = api_client.request("GET", "/users/1")
-    logger.info("Response json GET: %s", api_response.json())
+    api_response_before = api_client.request("GET", "/users/1")
+    logger.info("Response json GET: %s", api_response_before.json())
+    api_before_json = api_response_before.json()
 
-    api_patch_response = api_client.request("PATCH", "/users/1", json=payload)
-    logger.info("Response json PUT: %s", api_patch_response.json())
-
-    api_response = api_client.request("GET", "/users/1")
-    logger.info("Response json GET: %s", api_response.json())
+    api_response_after = api_client.request("PATCH", "/users/1", json=payload)
+    logger.info("Response json PUT: %s", api_response_after.json())
+    api_after_json = api_response_after.json()
 
     # assert
-    assert api_response.status_code == 200
+    assert api_response_after.status_code == 200
+    assert api_after_json["username"] == "Wiserenegade"
+    assert api_after_json["company"]["name"] == "We Work"
+    assert api_after_json["name"] == api_before_json["name"]
+    assert api_after_json["email"] == api_before_json["email"]
 
 
 def test_delete_data(api_client):
