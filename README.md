@@ -1,6 +1,6 @@
 # Banking-test-automation
 
-API tests in Python, Pytest and requests. They currently run against a public practice API. A mock bank service is being built in 'app/' and will replace it.
+API tests in Python, Pytest and requests. They currently run against a public practice API.
 
 ## Run it
 
@@ -14,11 +14,11 @@ You need Python 3.12 or newer.
     cp .env.example .env           # Windows: copy .env.example .env
     pytest
 
-you should see '8 passed'.
+you should see `8 passed`.
 
 ## Prove the tests can fail
 
-'tools/broken-server.py' answers every request with an error, so every test must fail against it.
+'tools/broken_server.py' answers every request with an error, so every test must fail against it.
 
     python tools/broken-server.py       # First Terminal
-    pytest                              # Second Terminal
+    BASE_URL=http://127.0.0.1:8765 pytest   # Second Terminal
