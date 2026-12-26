@@ -6,7 +6,7 @@ API tests in Python, Pytest and requests. They currently run against a public pr
 
 You need Python 3.12 or newer.
 
-    git clone https://www.github.com/wiserenegade77/banking-test-automation.git
+    git clone https://github.com/wiserenegade77/banking-test-automation.git
     cd banking-test-automation
     python -m venv .venv
     source .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -18,7 +18,7 @@ you should see `8 passed`.
 
 ## Prove the tests can fail
 
-'tools/broken_server.py' answers every request with an error, so every test must fail against it.
+`tools/broken_server.py` answers every request with an error, so every test must fail against it.
 
     python tools/broken_server.py       # First Terminal
     BASE_URL=http://127.0.0.1:8765 pytest   # Second Terminal
